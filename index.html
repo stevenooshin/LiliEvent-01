@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice - Riyadt Al Ibda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            .no-print {
+                display: none;
+            }
+            body {
+                background-color: white;
+                -webkit-print-color-adjust: exact;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 10mm !important; /* Reduced print padding */
+                width: 210mm;
+                min-height: auto; /* Allow height to fit content */
+            }
+        }
+        .page {
+            background: white;
+            width: 210mm;
+            /* removed min-height to make it visually compact on screen too */
+            min-height: 297mm; 
+            padding: 15mm; /* Reduced screen padding */
+            margin: 20px auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <!-- Print Button -->
+    <div class="no-print text-center mt-6 mb-4">
+        <button onclick="window.print()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold py-2 px-6 rounded shadow-lg transition duration-200">
+            Print / Save as PDF
+        </button>
+    </div>
+
+    <!-- Invoice Page -->
+    <div class="page relative">
+        
+        <!-- Header -->
+        <header class="border-b-2 border-blue-900 pb-4 mb-4">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h1 class="text-xl font-bold text-blue-900 uppercase">Riyadt Al Ibda</h1>
+                    <h2 class="text-xs font-semibold text-gray-600">For Project Management Services Co. L.L.C</h2>
+                    <div class="mt-2 text-xs text-gray-600 leading-tight">
+                        <p><strong>License No:</strong> 1218320</p>
+                        <p>Dubai, United Arab Emirates</p>
+                        <p>Phone: +971-56-2450103</p>
+                        <p>Email: riyadtalibda.pm@gmail.com</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <h1 class="text-3xl font-bold text-gray-200 uppercase tracking-widest">Invoice</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bill To & Details -->
+        <div class="flex justify-between mb-6">
+            <div class="w-1/2 pr-4">
+                <h3 class="text-gray-500 font-bold uppercase text-xs mb-1">Bill To:</h3>
+                <div class="text-base font-bold text-gray-800 mb-1">Lilis Events</div>
+                <div class="text-xs text-gray-600 border-b border-dashed border-gray-300 py-1 w-2/3">Address: _______________________</div>
+                <div class="text-xs text-gray-600 border-b border-dashed border-gray-300 py-1 w-2/3">TRN/Tax ID: ____________________</div>
+                <div class="text-xs text-gray-600 border-b border-dashed border-gray-300 py-1 w-2/3">Contact: _______________________</div>
+            </div>
+            <div class="w-1/2 text-right">
+                <div class="mb-1">
+                    <span class="text-gray-500 font-bold uppercase text-xs">Invoice No:</span>
+                    <span class="font-bold text-gray-800 ml-2 text-sm">INV-2025-002</span>
+                </div>
+                <div class="mb-1">
+                    <span class="text-gray-500 font-bold uppercase text-xs">Date:</span>
+                    <span class="text-gray-800 ml-2 text-sm">December 26, 2025</span>
+                </div>
+                <div>
+                    <span class="text-gray-500 font-bold uppercase text-xs">Due Date:</span>
+                    <span class="text-gray-800 ml-2 text-sm">Upon Receipt</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table class="w-full mb-4 border-collapse">
+            <thead>
+                <tr class="bg-blue-900 text-white text-xs uppercase">
+                    <th class="py-2 px-3 text-left rounded-tl-lg">Description</th>
+                    <th class="py-2 px-3 text-center">Qty</th>
+                    <th class="py-2 px-3 text-center">Unit Price (AED)</th>
+                    <th class="py-2 px-3 text-right rounded-tr-lg">Total (AED)</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700">
+                <tr class="border-b border-gray-200">
+                    <td class="py-3 px-3">
+                        <p class="font-bold text-gray-800 text-sm">Wedding Screen Video Production</p>
+                        <p class="text-xs text-gray-500 mt-1 leading-snug">
+                            Management and delivery of video content for event screen.<br>
+                            • Specs: Screen size 8m x 4m (Aspect Ratio 2:1)<br>
+                            • Delivery Date: January 2, 2026
+                        </p>
+                    </td>
+                    <td class="py-3 px-3 text-center">1</td>
+                    <td class="py-3 px-3 text-center">2,000.00</td>
+                    <td class="py-3 px-3 text-right font-medium">2,000.00</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="flex justify-end mb-6">
+            <div class="w-1/3">
+                <div class="flex justify-between mb-1 text-xs text-gray-600">
+                    <span>Subtotal</span>
+                    <span>2,000.00 AED</span>
+                </div>
+                <div class="flex justify-between mb-1 text-xs text-gray-600">
+                    <span>VAT (5%)</span>
+                    <span>100.00 AED</span>
+                </div>
+                <div class="flex justify-between border-t-2 border-blue-900 pt-1 text-base font-bold text-blue-900">
+                    <span>Total Due</span>
+                    <span>2,100.00 AED</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="mb-4 p-3 bg-gray-50 rounded border border-gray-200">
+            <h3 class="font-bold text-blue-900 uppercase text-xs mb-2">Terms & Conditions</h3>
+            <ul class="list-disc list-inside text-xs text-gray-600 space-y-1 leading-tight">
+                <li><strong>Payment Terms:</strong> <span class="text-red-600 font-semibold">70% Advance (1,470 AED)</span> due immediately. <span class="text-red-600 font-semibold">30% Balance (630 AED)</span> due Jan 1, 2026.</li>
+                <li><strong>Revision Policy:</strong> Includes <span class="font-bold">two (2)</span> rounds of feedback.</li>
+                <li><strong>Extra Revisions:</strong> Additional rounds subject to <span class="font-bold">20%</span> extra fee.</li>
+                <li><strong>Scope:</strong> Changes to workflow must be agreed and paid prior to execution.</li>
+            </ul>
+        </div>
+
+        <!-- Bank Details -->
+        <div class="border-t border-gray-300 pt-4">
+            <h3 class="font-bold text-blue-900 uppercase text-xs mb-2">Payment Details</h3>
+            <div class="text-xs text-gray-700 bg-blue-50 p-3 rounded-lg inline-block w-full">
+                <p class="mb-1"><span class="font-semibold w-24 inline-block">Account Name:</span> RIYADT AL IBDA FOR PROJECT MANAGEMENT SERVICES CO. L.L.C</p>
+                <p class="mb-1"><span class="font-semibold w-24 inline-block">Account No:</span> 3003658630000001</p>
+                <p><span class="font-semibold w-24 inline-block">IBAN:</span> AE040973003658630000001</p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="mt-6 text-center text-xs text-gray-400">
+            <p>Thank you for your business!</p>
+        </div>
+
+    </div>
+</body>
+</html>
